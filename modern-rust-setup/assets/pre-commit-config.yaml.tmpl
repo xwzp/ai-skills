@@ -1,0 +1,33 @@
+repos:
+  - repo: local
+    hooks:
+      - id: rustfmt
+        name: cargo fmt
+        entry: mise run format-check
+        language: system
+        pass_filenames: false
+
+      - id: clippy
+        name: cargo clippy
+        entry: mise run lint
+        language: system
+        pass_filenames: false
+
+      # Enable only when these checks are fast enough for commit-time use.
+      # - id: nextest
+      #   name: cargo nextest
+      #   entry: mise run test
+      #   language: system
+      #   pass_filenames: false
+      #
+      # - id: cargo-deny
+      #   name: cargo deny
+      #   entry: mise run deny
+      #   language: system
+      #   pass_filenames: false
+      #
+      # - id: cargo-audit
+      #   name: cargo audit
+      #   entry: mise run audit
+      #   language: system
+      #   pass_filenames: false

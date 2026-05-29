@@ -1,0 +1,4 @@
+interface:
+  display_name: "Modern Python Setup"
+  short_description: "Python projects with mise, uv, Ruff, mypy, and pytest."
+  default_prompt: "Use $modern-python-setup to create a new Python project with the standard mise + uv quality baseline."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Modern Rust Setup"
+  short_description: "Rust projects with mise, strict lints, nextest, deny, and audit."
+  default_prompt: "Use $modern-rust-setup to create a new Rust project with the standard mise + Cargo quality baseline."

@@ -1,0 +1,36 @@
+[tools]
+# Replace with exact versions resolved by: mise use --pin python@3.13 uv@latest
+python = "{{PYTHON_VERSION}}"
+uv = "{{UV_VERSION}}"
+
+[tasks.sync]
+description = "Install locked dependencies"
+run = "uv sync --locked"
+
+[tasks.format]
+description = "Format code"
+run = "uv run ruff format ."
+
+[tasks.format-check]
+description = "Check formatting"
+run = "uv run ruff format --check ."
+
+[tasks.lint]
+description = "Lint code"
+run = "uv run ruff check ."
+
+[tasks.lint-fix]
+description = "Lint and apply safe fixes"
+run = "uv run ruff check --fix ."
+
+[tasks.typecheck]
+description = "Type check"
+run = "uv run mypy ."
+
+[tasks.test]
+description = "Run tests"
+run = "uv run pytest"
+
+[tasks.check]
+description = "Run all quality gates"
+depends = ["format-check", "lint", "typecheck", "test"]

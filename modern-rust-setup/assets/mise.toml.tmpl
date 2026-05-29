@@ -1,0 +1,53 @@
+[tools]
+rust = "{{RUST_VERSION}}"
+
+[env]
+CARGO_TERM_COLOR = "always"
+
+[tasks.sync]
+description = "Fetch locked dependencies"
+run = "cargo fetch --locked"
+
+[tasks.install-tools]
+description = "Install Rust quality tools"
+run = "cargo install cargo-nextest --version 0.9.135 --locked && cargo install cargo-deny --version 0.19.6 --locked && cargo install cargo-audit --version 0.22.1 --locked"
+
+[tasks.format]
+description = "Format code"
+run = "cargo fmt --all"
+
+[tasks.format-check]
+description = "Check formatting"
+run = "cargo fmt --all -- --check"
+
+[tasks.cargo-check]
+description = "Type-check all targets"
+run = "cargo check --workspace --all-targets --all-features --locked"
+
+[tasks.lint]
+description = "Lint code"
+run = "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings"
+
+[tasks.test]
+description = "Run tests with nextest"
+run = "cargo nextest run --workspace --all-features --locked"
+
+[tasks.test-cargo]
+description = "Run tests with cargo test"
+run = "cargo test --workspace --all-features --locked"
+
+[tasks.doc]
+description = "Build docs with warnings denied"
+run = "RUSTDOCFLAGS='-D warnings' cargo doc --workspace --all-features --no-deps --locked"
+
+[tasks.deny]
+description = "Check dependency policy"
+run = "cargo deny check"
+
+[tasks.audit]
+description = "Check RustSec advisories"
+run = "cargo audit"
+
+[tasks.check]
+description = "Run all quality gates"
+depends = ["sync", "format-check", "cargo-check", "lint", "test", "doc", "deny", "audit"]
